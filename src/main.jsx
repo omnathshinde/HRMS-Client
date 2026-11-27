@@ -1,10 +1,14 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "src/main.scss";
-import App from "src/App.jsx";
+import { RouterProvider } from "react-router-dom";
+import "src/main.css";
+import router from "src/routes";
+import AuthProvider from "src/auth/AuthProvider";
 
 createRoot(document.getElementById("root")).render(
 	<StrictMode>
-		<App />
+		<AuthProvider>
+			<RouterProvider router={router} />
+		</AuthProvider>
 	</StrictMode>,
 );
